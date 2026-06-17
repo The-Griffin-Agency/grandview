@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grandview — Signal Mountain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F2EDE3;
+    --parchment: #E8DFC8;
+    --warm-white: #FAF7F2;
+    --forest: #2C3D2A;
+    --forest-mid: #3D5438;
+    --forest-light: #5A7A52;
+    --bark: #5C4A2A;
+    --bark-light: #8C7A52;
+    --stone: #7A7468;
+    --ink: #1A1A14;
+    --headline-brown: #402d19;
+    --topo: rgba(92, 74, 42, 0.12);
+    --serif: 'Fraunces', Georgia, serif;
+    --display: 'Fraunces', Georgia, serif;
+    --sans: 'Fraunces', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--warm-white); color: var(--ink); overflow-x: hidden; font-size: 18px; line-height: 2.1; font-weight: 400; font-optical-sizing: auto; }
+  p { font-size: 1.125rem; line-height: 2.1; font-weight: 400; margin-bottom: 1.5rem; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: #0d0502;
+    backdrop-filter: blur(8px);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    text-decoration: none;
+  }
+  .nav-logo svg { width: 44px; height: 44px; }
+  .nav-wordmark { color: var(--cream); font-family: var(--sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.4; }
+  .nav-wordmark strong { display: block; font-size: 1rem; font-weight: 500; letter-spacing: 0.15em; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    color: rgba(242,237,227,0.75); font-size: 0.72rem; font-weight: 400;
+    letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav ul a:hover, nav ul a.active { color: var(--cream); }
+
+  /* PAGE SYSTEM */
+  .page { display: none; min-height: 100vh; padding-top: 72px; }
+  .page.active { display: block; }
+
+  /* ── HOMEPAGE ── */
+  .hero {
+    position: relative; height: 100vh; min-height: 600px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://i.imgur.com/euj310z.jpeg') center/cover no-repeat fixed;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+  }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(8,18,6,0.62); }
+  .hero-content { position: relative; text-align: center; padding: 2rem; max-width: 800px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid rgba(242,237,227,0.3); padding: 0.4rem 1rem;
+    margin-bottom: 2rem; border-radius: 2px;
+  }
+  .hero-badge span { color: rgba(242,237,227,0.6); font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 400; color: var(--cream); line-height: 1.05;
+    margin-bottom: 1.25rem; letter-spacing: -0.01em;
+  }
+  .hero h1 em { font-style: italic; }
+  .hero p { font-size: 1.125rem; color: rgba(242,237,227,0.8); letter-spacing: 0.03em; font-weight: 400; margin-bottom: 3rem; }
+  .scroll-prompt {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(242,237,227,0.4); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer; transition: color 0.2s;
+    background: none; border: none;
+  }
+  .scroll-prompt:hover { color: rgba(242,237,227,0.8); }
+  .scroll-arrow { width: 1px; height: 40px; background: rgba(242,237,227,0.3); margin: 0 auto; position: relative; }
+  .scroll-arrow::after { content: ''; position: absolute; bottom: 0; left: -3px; width: 7px; height: 7px; border-right: 1px solid rgba(242,237,227,0.4); border-bottom: 1px solid rgba(242,237,227,0.4); transform: rotate(45deg); }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.62rem; font-weight: 500; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--bark-light); margin-bottom: 1rem;
+  }
+  .section-label .trees { font-size: 0.9rem; }
+
+  /* LEGACY SECTION */
+  .legacy-section {
+    background: linear-gradient(rgba(242,237,227,0.45), rgba(242,237,227,0.45)), url('https://i.imgur.com/gsu6PU0.png') center/cover no-repeat;
+    padding: 10rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .topo-bg {
+    position: absolute; inset: 0; opacity: 0.15;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cg fill='none' stroke='%235C4A2A' stroke-width='1'%3E%3Cellipse cx='400' cy='300' rx='350' ry='250'/%3E%3Cellipse cx='400' cy='300' rx='300' ry='200'/%3E%3Cellipse cx='400' cy='300' rx='250' ry='155'/%3E%3Cellipse cx='400' cy='300' rx='200' ry='115'/%3E%3Cellipse cx='400' cy='300' rx='150' ry='80'/%3E%3Cellipse cx='400' cy='300' rx='100' ry='50'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 600px; background-repeat: repeat;
+  }
+  .legacy-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; position: relative; }
+  .photo-stack { position: relative; }
+  .photo-frame img { width: 100%; display: block; }
+  .legacy-text { }
+  .legacy-text h2 { font-family: var(--serif); font-size: 2.8rem; font-weight: 400; color: var(--headline-brown); line-height: 1.15; margin-bottom: 1.5rem; }
+  .legacy-text p { font-size: 1.125rem; color: var(--bark); line-height: 1.85; margin-bottom: 1.25rem; font-weight: 400; }
+
+  /* PROPERTIES PREVIEW */
+  .properties-section { background: var(--warm-white); padding: 10rem 4rem; }
+  .properties-header { text-align: center; max-width: 600px; margin: 0 auto 6rem; }
+  .properties-header h2 { font-family: var(--serif); font-size: 3rem; font-weight: 400; color: var(--headline-brown); line-height: 1.1; margin-bottom: 1rem; }
+  .properties-header p { font-size: 1.125rem; color: var(--bark); font-weight: 400; line-height: 1.85; }
+  .home-lot-card { background: var(--cream); cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; overflow: hidden; }
+  .home-lot-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(26,26,20,0.1); }
+  .home-lot-img { height: 260px; background-size: cover; background-position: center; transition: transform 0.4s; overflow: hidden; }
+  .home-lot-card:hover .home-lot-img { transform: scale(1.03); }
+  .home-lot-body { padding: 2rem 2rem 2.5rem; }
+  .home-lot-num { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 0.75rem; }
+  .home-lot-name { font-family: var(--serif); font-size: 1.75rem; color: var(--forest); margin-bottom: 0.5rem; line-height: 1.1; }
+  .home-lot-meta { font-size: 1rem; color: var(--stone); margin-bottom: 1.75rem; font-weight: 400; }
+  .home-lot-link { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forest); }
+  .property-strip { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+  .property-card-large {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    border: 1px solid rgba(92,74,42,0.15);
+    background: #fff;
+    overflow: hidden;
+    transition: box-shadow 0.3s;
+    cursor: pointer;
+  }
+  .property-card-large:not(:last-child) { border-bottom: none; }
+  .property-card-large:hover { box-shadow: 0 8px 40px rgba(44,61,42,0.12); }
+  .property-card-large:nth-child(even) { grid-template-columns: 1fr 1.2fr; }
+  .property-card-large:nth-child(even) .prop-image { order: 2; }
+  .property-card-large:nth-child(even) .prop-info { order: 1; }
+  .prop-image { height: 320px; background: var(--forest-mid); position: relative; overflow: hidden; }
+  .prop-img-fill {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    transition: transform 0.6s ease;
+  }
+  .property-card-large:hover .prop-img-fill { transform: scale(1.04); }
+  .prop-img-1 { background: url('https://i.imgur.com/jqtEcQB.jpeg') center/cover no-repeat; }
+  .prop-img-2 { background: url('https://i.imgur.com/SPQ1waX.jpeg') center/cover no-repeat; }
+  .prop-img-3 { background: url('https://i.imgur.com/vMIufiN.jpeg') center/cover no-repeat; }
+  .prop-img-placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.25); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .prop-img-placeholder .trees-lg { font-size: 2.5rem; opacity: 0.3; }
+  .prop-status { position: absolute; top: 1.25rem; left: 1.25rem; display: flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.9); padding: 0.3rem 0.75rem; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--forest); }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: #5a9a4a; }
+  .prop-info { padding: 2.5rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .prop-name { font-family: var(--serif); font-size: 2rem; font-weight: 400; color: var(--forest); margin-bottom: 0.75rem; }
+  .prop-desc { font-size: 1.125rem; color: var(--bark); line-height: 1.85; font-weight: 400; margin-bottom: 2rem; flex: 1; }
+  .prop-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 1.5rem; border-top: 1px solid rgba(92,74,42,0.1); }
+  .prop-acreage { font-size: 0.85rem; color: var(--bark); font-weight: 400; letter-spacing: 0.05em; }
+  .prop-acreage strong { font-size: 1.1rem; }
+  .prop-link { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 500; transition: gap 0.2s; }
+  .prop-link:hover { gap: 0.75rem; }
+  .prop-arrow { display: inline-block; }
+
+  /* LAND / CHARACTER — 50/50 split */
+  .split-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 85vh; }
+  .split-image { background-size: cover; background-position: center; }
+  .split-text { display: flex; align-items: center; justify-content: center; padding: 5rem 6rem; position: relative; overflow: hidden; }
+  .split-text::before { content: ''; position: absolute; inset: 0; background: url('https://i.imgur.com/zi9INSG.png') center/cover no-repeat; opacity: 1; mix-blend-mode: multiply; pointer-events: none; }
+  .split-text-inner { max-width: 460px; position: relative; z-index: 1; }
+  .split-text p { font-family: var(--serif); font-size: 1.9rem; font-weight: 350; line-height: 1.4; text-align: left; }
+  .land-text { background: #DCE5CE; }
+  .land-text p { color: var(--headline-brown); }
+  .char-text { background: #D0DEE2; }
+  .char-text p { color: var(--headline-brown); }
+  .land-image { background-image: url('https://i.imgur.com/7IOJ1JY.png'); }
+  .char-image { background-image: url('https://i.imgur.com/xEldghC.png'); }
+
+  /* AREA SECTION */
+  .area-section { background: var(--warm-white); padding: 10rem 4rem; }
+  .area-inner { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 2rem; }
+  .area-card { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--cream); position: relative; overflow: hidden; }
+  .area-card:nth-child(even) { background: #eaeef4; }
+  .area-card-image { height: 340px; background: var(--forest); overflow: hidden; position: relative; }
+  .area-img-1 { background: linear-gradient(160deg, #3a5a40 0%, #1a2e20 100%); }
+  .area-img-2 { background: linear-gradient(160deg, #1a2a4a 0%, #0a1528 100%); }
+  .area-img-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.2); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .area-card-text { padding: 3rem 3.5rem; }
+  .area-card-text h3 { font-family: var(--serif); font-size: 1.8rem; font-weight: 400; color: var(--forest); line-height: 1.2; margin-bottom: 1rem; }
+  .area-card-text p { font-size: 1.125rem; color: var(--bark); line-height: 1.85; font-weight: 400; margin-bottom: 0.75rem; }
+  .area-col p { font-size: 1.125rem; color: var(--bark); line-height: 1.85; font-weight: 400; margin-bottom: 0.75rem; }
+  .area-card:nth-child(even) .area-card-image { order: 2; }
+  .area-card:nth-child(even) .area-card-text { order: 1; }
+
+  /* CTA SECTION */
+  .cta-section { position: relative; min-height: 85vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cta-bg { position: absolute; inset: 0; background: url('https://i.imgur.com/g4HnZnd.png') center center / cover no-repeat fixed; }
+  .cta-overlay { position: absolute; inset: 0; background: rgba(10,15,8,0.5); }
+  .cta-content { position: relative; text-align: center; padding: 2rem; }
+  .cta-content h2 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 400; color: var(--cream); line-height: 1.15; margin-bottom: 2.5rem; }
+  .btn-ghost { display: inline-block; border: 1px solid rgba(242,237,227,0.6); color: var(--cream); padding: 0.9rem 2.5rem; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.25s; cursor: pointer; background: none; }
+  .btn-ghost:hover { background: rgba(242,237,227,0.1); border-color: var(--cream); }
+
+  /* ── FOUNDER PAGE ── */
+  .founder-hero { background: var(--cream); padding: 10rem 4rem; position: relative; overflow: hidden; }
+  .founder-hero .topo-bg { opacity: 0.1; }
+  .founder-hero-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: center; position: relative; }
+  .founder-portrait { position: relative; }
+  .portrait-frame {
+    width: 100%; aspect-ratio: 3/4; max-width: 320px;
+    background: #c8bc95; overflow: hidden; position: relative;
+    filter: sepia(0.4) contrast(0.9);
+  }
+  .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait-placeholder { width: 100%; aspect-ratio: 3/4; max-width: 320px; background: linear-gradient(160deg, #b8a878 0%, #8a7850 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; filter: sepia(0.3); }
+  .portrait-caption { margin-top: 1rem; font-size: 0.7rem; color: var(--bark-light); font-family: var(--serif); font-style: italic; }
+  .founder-intro { }
+  .founder-intro p, .founder-philosophy p { color: var(--bark); }
+  .founder-intro .eyebrow { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 0.5rem; font-weight: 500; }
+  .founder-intro h1 { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; color: var(--forest); line-height: 1.05; margin-bottom: 0.5rem; }
+  .founder-intro .dates { font-family: var(--display); font-size: 1.1rem; color: var(--bark-light); margin-bottom: 2rem; font-style: italic; }
+  .pullquote { border-left: 2px solid var(--bark-light); padding-left: 1.75rem; margin: 2rem 0; }
+  .pullquote blockquote { font-family: var(--display); font-size: 1.35rem; color: var(--forest); line-height: 1.5; font-style: italic; font-weight: 300; }
+  .pullquote cite { display: block; margin-top: 0.75rem; font-size: 0.7rem; color: var(--bark-light); letter-spacing: 0.15em; text-transform: uppercase; font-style: normal; }
+
+  /* TIMELINE */
+  .timeline-section { background: var(--warm-white); padding: 10rem 4rem; }
+  .timeline-inner { max-width: 760px; margin: 0 auto; }
+  .timeline-header { text-align: center; margin-bottom: 5rem; }
+  .timeline-header h2 { font-family: var(--serif); font-size: 2.5rem; font-weight: 400; color: var(--forest); margin-top: 0.5rem; }
+  .timeline { position: relative; padding-left: 3rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(92,74,42,0.2); }
+  .timeline-item { position: relative; padding-bottom: 3rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -3rem; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--bark-light); border: 2px solid var(--cream); box-shadow: 0 0 0 2px var(--bark-light); transform: translateX(-4px); }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-year { font-size: 0.68rem; letter-spacing: 0.2em; color: var(--bark-light); font-weight: 500; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .timeline-event { font-family: var(--serif); font-size: 1.25rem; color: var(--forest); font-weight: 400; margin-bottom: 0.5rem; line-height: 1.3; }
+  .timeline-detail { font-size: 0.88rem; color: var(--stone); line-height: 1.8; font-weight: 300; }
+
+  /* FOUNDER NARRATIVE */
+  .founder-narrative { background: var(--cream); padding: 10rem 4rem; position: relative; overflow: hidden; }
+  .founder-narrative .topo-bg { opacity: 0.08; }
+  .narrative-inner { max-width: 720px; margin: 0 auto; position: relative; }
+  .narrative-inner h2 { font-family: var(--serif); font-size: 2.5rem; font-weight: 400; color: var(--forest); margin-bottom: 2.5rem; line-height: 1.15; }
+  .narrative-inner p { font-size: 0.95rem; color: var(--bark); line-height: 1.95; font-weight: 300; margin-bottom: 1.5rem; }
+  .narrative-inner p strong { color: var(--forest); font-weight: 500; }
+  .honors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .honor-item { padding: 1.5rem; border: 1px solid rgba(92,74,42,0.15); background: rgba(255,255,255,0.5); }
+  .honor-year { font-size: 0.65rem; letter-spacing: 0.2em; color: var(--bark-light); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .honor-name { font-family: var(--serif); font-size: 1rem; color: var(--forest); font-weight: 400; line-height: 1.3; }
+
+  /* FOUNDER CLOSE */
+  .founder-close { background: var(--forest); padding: 10rem 4rem; text-align: center; }
+  .founder-close p { font-family: var(--display); font-size: 1.4rem; color: rgba(242,237,227,0.85); line-height: 1.7; font-style: italic; font-weight: 300; max-width: 680px; margin: 1.5rem auto 3rem; }
+
+  /* ── PROPERTIES PAGE ── */
+  .properties-page-hero { background: var(--forest); padding: 10rem 4rem; text-align: center; }
+  .properties-page-hero h1 { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; color: var(--cream); margin: 1rem 0; }
+  .properties-page-hero p { font-size: 0.9rem; color: rgba(242,237,227,0.6); font-weight: 300; max-width: 480px; margin: 0 auto; line-height: 1.8; }
+  .availability-bar { display: flex; align-items: center; justify-content: center; gap: 2rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(242,237,227,0.1); }
+  .avail-stat { text-align: center; }
+  .avail-num { font-family: var(--serif); font-size: 2rem; color: var(--cream); }
+  .avail-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242,237,227,0.4); margin-top: 0.25rem; }
+  .avail-divider { width: 1px; height: 40px; background: rgba(242,237,227,0.15); }
+  .properties-list { background: var(--warm-white); padding: 10rem 4rem; }
+  .properties-list-inner { max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 1px; background: rgba(92,74,42,0.12); }
+  .prop-row {
+    display: grid; grid-template-columns: 360px 1fr;
+    background: var(--warm-white); transition: background 0.2s;
+    cursor: pointer;
+  }
+  .prop-row:hover { background: #f8f4ed; }
+  .prop-row-image { height: 280px; overflow: hidden; position: relative; }
+  .prop-row-img { position: absolute; inset: 0; transition: transform 0.5s; }
+  .prop-row:hover .prop-row-img { transform: scale(1.05); }
+  .prop-row-body { padding: 2.5rem 3rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .prop-row-top {}
+  .prop-row-status { display: flex; align-items: center; gap: 0.4rem; font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--forest-light); margin-bottom: 0.75rem; }
+  .prop-row-name { font-family: var(--serif); font-size: 2.75rem; font-weight: 400; color: var(--headline-brown); margin-bottom: 0.5rem; }
+  .prop-row-tagline { font-size: 0.88rem; color: var(--stone); font-weight: 300; line-height: 1.7; margin-bottom: 1rem; }
+  .prop-row-features { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .prop-feature { font-size: 0.75rem; color: var(--bark-light); letter-spacing: 0.05em; }
+  .prop-feature strong { color: var(--bark); font-weight: 500; }
+  .prop-row-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 1.5rem; border-top: 1px solid rgba(92,74,42,0.1); }
+  .prop-cta-text { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); font-weight: 500; display: flex; align-items: center; gap: 0.5rem; }
+
+  /* ── DETAIL PAGE ── */
+  .detail-header { background: var(--warm-white); padding: 3.5rem 4rem 0; max-width: 1100px; margin: 0 auto; }
+  .detail-back { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bark-light); display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; margin-bottom: 3rem; background: none; border: none; transition: color 0.2s; font-family: var(--sans); }
+  .detail-back:hover { color: var(--bark); }
+  .detail-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 2rem; margin-bottom: 0.75rem; }
+  .detail-title-row h1 { font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 400; color: var(--forest); line-height: 1.0; }
+  .detail-status { display: flex; align-items: center; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--forest-light); white-space: nowrap; }
+  .detail-meta-row { display: flex; gap: 2.5rem; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(92,74,42,0.12); }
+  .detail-meta-item { font-size: 0.78rem; color: var(--stone); letter-spacing: 0.05em; }
+  .detail-meta-item strong { color: var(--bark); font-weight: 500; }
+
+  /* Image gallery */
+  .detail-gallery { max-width: 1100px; margin: 0 auto; padding: 2.5rem 4rem 0; }
+  .detail-primary-img { width: 100%; height: 480px; background: linear-gradient(135deg, #2a4a20 0%, #1a3015 60%, #3a5a28 100%); overflow: hidden; position: relative; }
+  .detail-primary-img-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .detail-primary-placeholder { color: rgba(255,255,255,0.2); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .detail-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 6px; }
+  .detail-thumb { height: 90px; overflow: hidden; position: relative; cursor: pointer; opacity: 0.75; transition: opacity 0.2s; }
+  .detail-thumb:hover, .detail-thumb.active { opacity: 1; }
+  .detail-thumb-inner { position: absolute; inset: 0; }
+  .detail-thumb-1 { background: linear-gradient(135deg, #2a4a20 0%, #1a3015 100%); }
+  .detail-thumb-2 { background: linear-gradient(135deg, #3a5228 0%, #1e3820 100%); }
+  .detail-thumb-3 { background: linear-gradient(135deg, #1e3a18 0%, #2e4a22 100%); }
+  .detail-thumb-4 { background: linear-gradient(160deg, #243820 0%, #1a2e15 100%); }
+  .detail-thumb-5 { background: linear-gradient(160deg, #2e4828 0%, #1e3818 100%); }
+
+  /* Body */
+  .detail-body { max-width: 1100px; margin: 0 auto; padding: 10rem 4rem; display: grid; grid-template-columns: 1fr 380px; gap: 7rem; align-items: start; }
+  .detail-main h2 { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 400; color: var(--forest); margin-bottom: 1.5rem; line-height: 1.2; }
+  .detail-main p { font-size: 1.125rem; color: var(--bark); line-height: 2.1; font-weight: 400; margin-bottom: 1.5rem; }
+
+  /* Feature stats — large numbers */
+  .detail-features { margin: 3.5rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(92,74,42,0.1); }
+  .detail-feature { padding: 2rem 2rem; background: var(--warm-white); }
+  .detail-feature-label { font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 0.75rem; font-weight: 500; }
+  .detail-feature-value { font-family: var(--serif); font-size: 2.25rem; color: var(--forest); font-weight: 400; line-height: 1; }
+
+  /* Sidebar inquiry card — light */
+  .detail-sidebar { position: sticky; top: 100px; }
+  .inquiry-card { background: var(--cream); padding: 2.75rem; }
+  .inquiry-card h3 { font-family: var(--serif); font-size: 1.75rem; font-weight: 400; color: var(--headline-brown); margin-bottom: 0.6rem; line-height: 1.2; }
+  .inquiry-card > p { font-size: 0.95rem; color: var(--bark-light); line-height: 1.7; margin-bottom: 2.5rem; font-weight: 400; }
+  .form-field { margin-bottom: 1.25rem; }
+  .form-field input, .form-field textarea {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(92,74,42,0.3);
+    color: var(--bark-light); padding: 0.7rem 0; font-family: var(--sans); font-size: 0.95rem;
+    font-weight: 400; outline: none; transition: border-color 0.2s; border-radius: 0;
+  }
+  .form-field input::placeholder, .form-field textarea::placeholder { color: var(--bark-light); }
+  .form-field input:focus, .form-field textarea:focus { border-bottom-color: var(--headline-brown); color: var(--ink); }
+  .form-field textarea { height: 90px; resize: none; }
+  .btn-submit {
+    width: 100%; background: var(--forest-light); border: none;
+    color: var(--cream); padding: 1.1rem; font-family: var(--sans); font-size: 0.95rem;
+    letter-spacing: 0.1em; cursor: pointer; transition: all 0.25s; margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--forest); color: var(--cream); }
+  .detail-disclaimer { font-size: 0.72rem; color: var(--bark-light); margin-top: 1.25rem; line-height: 1.6; font-style: italic; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-page { background: var(--cream); min-height: 100vh; display: flex; flex-direction: column; }
+  .contact-inner { max-width: 680px; margin: 0 auto; padding: 10rem 4rem; flex: 1; position: relative; }
+  .contact-top { margin-bottom: 4rem; position: relative; }
+  .contact-top h1 { font-family: var(--serif); font-size: 3rem; font-weight: 400; color: var(--headline-brown); margin: 1rem 0 1rem; line-height: 1.15; }
+  .contact-top p { font-size: 1.125rem; color: var(--bark); font-weight: 400; line-height: 1.85; max-width: 480px; }
+  .contact-divider { width: 40px; height: 1px; background: var(--bark-light); margin: 2rem 0; }
+  .contact-form { position: relative; }
+  .contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .contact-field { margin-bottom: 1rem; }
+  .contact-field label { display: block; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 0.5rem; font-weight: 500; }
+  .contact-field input, .contact-field textarea, .contact-field select {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(92,74,42,0.3);
+    color: var(--bark-light); padding: 0.7rem 0; font-family: var(--sans); font-size: 0.95rem;
+    font-weight: 400; outline: none; transition: border-color 0.2s; appearance: none; border-radius: 0;
+  }
+  .contact-field input:focus, .contact-field textarea:focus, .contact-field select:focus { border-bottom-color: var(--headline-brown); color: var(--ink); }
+  .contact-field input::placeholder, .contact-field textarea::placeholder { color: var(--bark-light); }
+  .contact-field textarea { height: 110px; resize: none; }
+  .contact-field select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238C7A52' stroke-width='1.2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.3rem center; background-size: 11px 7px;
+    padding-right: 1.5rem;
+  }
+  .btn-submit-dark {
+    background: var(--forest-light); border: none; color: var(--cream);
+    padding: 1.1rem 2.5rem; font-family: var(--sans); font-size: 0.95rem;
+    letter-spacing: 0.1em; cursor: pointer; transition: background 0.25s; margin-top: 1rem;
+  }
+  .btn-submit-dark:hover { background: var(--forest); }
+  .contact-aside { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(92,74,42,0.15); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-aside-item { }
+  .contact-aside-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 0.5rem; }
+  .contact-aside-value { font-family: var(--serif); font-size: 1rem; color: var(--headline-brown); }
+  .contact-aside-sub { font-size: 0.8rem; color: var(--stone); margin-top: 0.25rem; font-weight: 400; }
+
+  /* ── FOOTER ── */
+  footer { background: #0d0502; padding: 6rem 4rem 4rem; }
+  .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr 1fr; gap: 5rem; margin-bottom: 3rem; }
+  .footer-brand { }
+  .footer-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; margin-bottom: 1rem; }
+  .footer-wordmark { color: var(--cream); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; line-height: 1.4; }
+  .footer-wordmark strong { display: block; font-size: 0.9rem; letter-spacing: 0.15em; }
+  .footer-contact-info { font-size: 0.8rem; color: rgba(242,237,227,0.4); line-height: 2; font-weight: 300; }
+  .footer-col h4 { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(242,237,227,0.35); margin-bottom: 1.25rem; font-weight: 500; }
+  .footer-col a { display: block; font-size: 0.85rem; color: rgba(242,237,227,0.6); text-decoration: none; margin-bottom: 0.75rem; transition: color 0.2s; font-weight: 300; cursor: pointer; }
+  .footer-col a:hover { color: var(--cream); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 2rem; display: flex; justify-content: space-between; align-items: start; gap: 2rem; }
+  .footer-copy { font-size: 0.75rem; color: rgba(242,237,227,0.25); line-height: 1.8; font-weight: 300; max-width: 600px; }
+
+  /* Trees SVG icon */
+  .tree-icon { display: inline-block; }
+  /* Lot grid — open, line-based */
+  .lot-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4.5rem; }
+  .lot-card { cursor: pointer; padding-bottom: 4rem; margin-bottom: 4rem; border-bottom: 1px solid rgba(92,74,42,0.15); }
+  .lot-card-img-wrap { height: 380px; overflow: hidden; }
+  .lot-card-img { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.5s; }
+  .lot-card:hover .lot-card-img { transform: scale(1.03); }
+  .lot-img-placeholder { height: 380px; border: 1px solid rgba(92,74,42,0.2); display: flex; align-items: center; justify-content: center; }
+  .lot-card-body { padding-top: 2rem; }
+  .lot-card-num { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 0.5rem; }
+  .lot-card-name { font-family: var(--serif); font-size: 2.25rem; font-weight: 400; color: var(--headline-brown); margin-bottom: 0.85rem; line-height: 1.1; }
+  .lot-card-stats { font-size: 0.85rem; color: var(--stone); letter-spacing: 0.03em; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+  .lot-dot { color: var(--bark-light); }
+  .lot-card-desc { font-size: 0.95rem; color: var(--bark); line-height: 1.8; margin-bottom: 1.5rem; }
+  .lot-card-link { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--headline-brown); font-weight: 500; }
+  .lot-card-placeholder { opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-wordmark">
+      <strong>Grandview</strong>
+      Signal Mountain
+    </div>
+  </a>
+  <ul>
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">The Land</a></li>
+    <li><a href="#" onclick="showPage('founder')" id="nav-founder">The Legacy</a></li>
+    <li><a href="#" onclick="showPage('properties')" id="nav-properties">Available Lots</a></li>
+    <li><a href="#" onclick="showPage('grid')" id="nav-grid">All Parcels</a></li>
+    <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════ HOME PAGE ═══════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"><div class="hero-bg"></div></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Land First. <em>Always.</em></h1>
+      <p>Not a conventional development. A continuation of care.</p>
+      <button class="scroll-prompt" onclick="document.getElementById('legacy-anchor').scrollIntoView({behavior:'smooth'})">
+        <span>Explore</span>
+        <div class="scroll-arrow"></div>
+      </button>
+    </div>
+  </section>
+
+  <div id="legacy-anchor"></div>
+  <section class="legacy-section">
+    <div class="topo-bg" style="display:none;"></div>
+    <div class="legacy-inner">
+      <div class="photo-stack">
+        <div class="photo-frame">
+          <img src="https://i.imgur.com/Mb2PnoS.png" alt="The Horseshoe Tract, circa 1943" style="filter:sepia(0.2) contrast(0.95);">
+        </div>
+      </div>
+      <div class="legacy-text">
+        <div class="section-label">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          The Legacy
+        </div>
+        <h2>Eighty years of<br>stewardship.</h2>
+        <p>The Patten family has protected this land on Signal Mountain for generations — allowing it to mature long before development was ever considered.</p>
+        <p>Roads follow the terrain. Homesites are positioned for privacy. The forest remains wherever possible.</p>
+        <p style="margin-top:1.5rem;">
+          <a href="#" onclick="showPage('founder');return false;" style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark);text-decoration:none;border-bottom:1px solid rgba(92,74,42,0.3);padding-bottom:2px;transition:border-color 0.2s;">
+            The man behind the land →
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="properties-section">
+    <div class="properties-header">
+      <div class="section-label" style="justify-content:center;">
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+        The Future
+      </div>
+      <h2>The next chapter is yours.</h2>
+      <p>Released in limited number, these homesites offer the chance to build something lasting — on land that has been carefully preserved.</p>
+    </div>
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:8rem;padding-top:4rem;padding-bottom:4rem;">
+
+      <!-- Parcel 01 -->
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+        <div>
+          <div class="section-label" style="margin-bottom:1rem;font-size:0.58rem;">Lot 01</div>
+          <div class="prop-row-name">Ridgecrest</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 2rem;padding:1.5rem 0;border-top:1px solid rgba(92,74,42,0.15);border-bottom:1px solid rgba(92,74,42,0.15);">
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Acreage</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">8.4</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Elevation</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">1,960′</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Aspect</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">West</div></div>
+          </div>
+          <p style="color:var(--bark);margin-bottom:2rem;">A high-ridge homesite with broad westward views and a stand of mature hardwoods along its southern edge. The longest sight lines on the mountain.</p>
+          <div class="prop-cta-text" onclick="showPage('detail')">View parcel <span style="margin-left:0.25rem;">→</span></div>
+        </div>
+        <div>
+          <div style="height:440px;overflow:hidden;position:relative;">
+            <img src="https://i.imgur.com/jqtEcQB.jpeg" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(92,74,42,0.1);"></div>
+
+      <!-- Parcel 02 -->
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+        <div>
+          <div class="section-label" style="margin-bottom:1rem;font-size:0.58rem;">Lot 02</div>
+          <div class="prop-row-name">Stonekeep</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 2rem;padding:1.5rem 0;border-top:1px solid rgba(92,74,42,0.15);border-bottom:1px solid rgba(92,74,42,0.15);">
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Acreage</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">5.8</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Elevation</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">1,880′</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Aspect</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">South</div></div>
+          </div>
+          <p style="color:var(--bark);margin-bottom:2rem;">Set back from the road in a natural clearing, bordered by rock outcroppings and a seasonal creek. Privacy from every direction.</p>
+          <div class="prop-cta-text" onclick="showPage('detail')">View parcel <span style="margin-left:0.25rem;">→</span></div>
+        </div>
+        <div>
+          <div style="height:440px;overflow:hidden;position:relative;">
+            <img src="https://i.imgur.com/SPQ1waX.jpeg" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid rgba(92,74,42,0.1);"></div>
+
+      <!-- Parcel 03 -->
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+        <div>
+          <div class="section-label" style="margin-bottom:1rem;font-size:0.58rem;">Lot 03</div>
+          <div class="prop-row-name">Fernhollow</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 2rem;padding:1.5rem 0;border-top:1px solid rgba(92,74,42,0.15);border-bottom:1px solid rgba(92,74,42,0.15);">
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Acreage</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">6.1</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Elevation</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">1,820′</div></div>
+            <div><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.4rem;">Aspect</div><div style="font-family:var(--serif);font-size:1.5rem;color:var(--headline-brown);">East</div></div>
+          </div>
+          <p style="color:var(--bark);margin-bottom:2rem;">A sheltered bowl-shaped parcel with old-growth canopy and a stream running its full length. The most intimate of the available homesites.</p>
+          <div class="prop-cta-text" onclick="showPage('detail')">View parcel <span style="margin-left:0.25rem;">→</span></div>
+        </div>
+        <div>
+          <div style="height:440px;overflow:hidden;position:relative;">
+            <img src="https://i.imgur.com/vMIufiN.jpeg" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:1rem;">
+        <a href="#" onclick="showPage('grid');return false;" style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;border-bottom:1px solid rgba(64,45,25,0.3);padding-bottom:2px;">View all available parcels →</a>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="split-section">
+    <div class="split-image land-image"></div>
+    <div class="split-text land-text">
+      <div class="split-text-inner">
+        <div class="section-label">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          The Land
+        </div>
+        <p>Five-acre minimum homesites are placed within the land, with forest preserved and utilities kept out of sight.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split-section">
+    <div class="split-text char-text" style="order:1;">
+      <div class="split-text-inner">
+        <div class="section-label">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          The Character
+        </div>
+        <p>Architectural standards guide what's built to maintain long-term character, while amenity and HOA requirements remain intentionally limited.</p>
+      </div>
+    </div>
+    <div class="split-image char-image" style="order:2;"></div>
+  </section>
+
+  <section class="area-section">
+    <div style="max-width:600px;margin:0 auto 5rem;text-align:center;">
+      <div class="section-label" style="justify-content:center;">
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+        The Area
+      </div>
+      <h2 style="font-family:var(--serif);font-size:2.5rem;font-weight:400;color:var(--headline-brown);margin-top:0.5rem;">Life on Signal Mountain</h2>
+    </div>
+    <div style="max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:0;">
+      <div class="area-col" style="padding:0 3.5rem 0 0;border-right:1px solid rgba(92,74,42,0.15);">
+        <div style="font-family:var(--serif);font-size:0.85rem;color:var(--bark-light);margin-bottom:1rem;">01</div>
+        <div class="section-label" style="font-size:0.58rem;">The Haven</div>
+        <h3 style="font-family:var(--serif);font-size:1.7rem;font-weight:400;line-height:1.25;margin-bottom:1.25rem;color:var(--headline-brown);">Pure mountain air with a city pulse</h3>
+        <p>Signal Mountain offers the rare "goldilocks" setup for those moving from a metro area: dramatic bluff views and wooded seclusion, with world-class fiber internet and a 15-minute commute to downtown Chattanooga.</p>
+        <p>An elevated community where "remote" describes the scenery, not your connectivity.</p>
+      </div>
+      <div class="area-col" style="padding:0 0 0 3.5rem;">
+        <div style="font-family:var(--serif);font-size:0.85rem;color:var(--bark-light);margin-bottom:1rem;">02</div>
+        <div class="section-label" style="font-size:0.58rem;">The Hub</div>
+        <h3 style="font-family:var(--serif);font-size:1.7rem;font-weight:400;line-height:1.25;margin-bottom:1.25rem;color:var(--headline-brown);">Your cultural playground downstairs</h3>
+        <p>Think of Chattanooga as the premier perk of your Signal Mountain lifestyle: chef-driven dining and a world-class arts scene meet the country's first National Park City.</p>
+        <p>Close enough for a spontaneous dinner, yet worlds away the moment you head home.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:4.5rem;">
+      <button class="btn-ghost" style="border-color:rgba(64,45,25,0.4);color:var(--headline-brown);" onclick="showPage('signal')">Explore life on Signal Mountain</button>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+      <h2>Explore the land.<br>Be part of the history.</h2>
+      <button class="btn-ghost" onclick="showPage('contact')">Request a private conversation</button>
+    </div>
+  </section>
+
+</div><!-- end home -->
+
+<!-- ═══════════════════ SIGNAL MOUNTAIN PAGE ═══════════════════ -->
+<div class="page" id="page-signal">
+
+  <section class="properties-page-hero">
+    <div class="section-label" style="justify-content:center;color:rgba(242,237,227,0.4);">
+      <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="rgba(242,237,227,0.4)"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+      The Area
+    </div>
+    <h1 style="line-height:1.15;margin-bottom:2rem;">Life on Signal Mountain.</h1>
+    <p style="font-size:1.125rem;color:rgba(242,237,227,0.8);font-weight:400;line-height:2.1;max-width:560px;margin:0 auto;">An elevated community minutes from the city, where mountain seclusion and modern convenience meet.</p>
+  </section>
+
+  <section style="background:var(--warm-white);padding:10rem 4rem;">
+    <div style="max-width:1000px;margin:0 auto;">
+
+      <button class="detail-back" onclick="showPage('home')">← Back to Grandview</button>
+
+      <!-- Natural Paradise -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:8rem;align-items:start;">
+        <div>
+          <div class="section-label" style="font-size:0.58rem;">A Natural Paradise</div>
+          <h2 style="font-family:var(--serif);font-size:2.25rem;font-weight:400;color:var(--headline-brown);line-height:1.2;margin:1rem 0 1.5rem;">An outdoor enthusiast's dream, steps from your door.</h2>
+        </div>
+        <div>
+          <p style="color:var(--bark);">Signal Mountain offers direct access to over 50 miles of hiking trails, including the Cumberland Trail system. The area's preserved wilderness provides year-round opportunities for hiking, mountain biking, and nature photography, all within reach of home.</p>
+        </div>
+      </div>
+
+      <!-- Location stats -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:8rem;padding:3rem 0;border-top:1px solid rgba(92,74,42,0.15);border-bottom:1px solid rgba(92,74,42,0.15);">
+        <div style="text-align:center;">
+          <div style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.75rem;">Minutes to</div>
+          <div style="font-family:var(--serif);font-size:2.25rem;color:var(--forest);">25</div>
+          <div style="font-size:0.95rem;color:var(--stone);margin-top:0.5rem;">Downtown Chattanooga</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.75rem;">Miles of</div>
+          <div style="font-family:var(--serif);font-size:2.25rem;color:var(--forest);">50+</div>
+          <div style="font-size:0.95rem;color:var(--stone);margin-top:0.5rem;">Hiking &amp; biking trails</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.75rem;">Centrally located</div>
+          <div style="font-family:var(--serif);font-size:2.25rem;color:var(--forest);">FL ↔ NE</div>
+          <div style="font-size:0.95rem;color:var(--stone);margin-top:0.5rem;">Florida &amp; the Northeast</div>
+        </div>
+      </div>
+
+      <!-- Local Amenities -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:8rem;align-items:start;">
+        <div>
+          <div class="section-label" style="font-size:0.58rem;">Local Amenities</div>
+          <h2 style="font-family:var(--serif);font-size:2.25rem;font-weight:400;color:var(--headline-brown);line-height:1.2;margin:1rem 0 1.5rem;">The best of both worlds, minutes apart.</h2>
+        </div>
+        <div>
+          <p style="color:var(--bark);">Enjoy Signal Mountain's charming local shops and restaurants just minutes away, including the beloved Signal Point Market and Mountain Arts Community Center. Downtown Chattanooga's vibrant cultural scene, dining, and entertainment are all within a scenic 25-minute drive.</p>
+        </div>
+      </div>
+
+      <!-- Recreation & Community -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-bottom:8rem;align-items:start;">
+        <div>
+          <div class="section-label" style="font-size:0.58rem;">Recreation &amp; Community</div>
+          <h2 style="font-family:var(--serif);font-size:2.25rem;font-weight:400;color:var(--headline-brown);line-height:1.2;margin:1rem 0 1.5rem;">A strong, year-round community.</h2>
+        </div>
+        <div>
+          <p style="color:var(--bark);">The Signal Mountain Golf and Country Club, Signal Mountain Athletic Club, and numerous parks provide year-round recreation. Community events like the weekly Farmers Market and seasonal festivals foster a strong sense of connection among residents.</p>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+        <div>
+          <div class="section-label" style="font-size:0.58rem;">Education</div>
+          <h2 style="font-family:var(--serif);font-size:2.25rem;font-weight:400;color:var(--headline-brown);line-height:1.2;margin:1rem 0 1.5rem;">Options for every family.</h2>
+        </div>
+        <div>
+          <p style="color:var(--bark);">Grandview is served by the Sequatchie County School District. Families also have access to a number of private school options in the greater Chattanooga region, with several prestigious institutions within driving distance.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="cta-content">
+      <h2>Considering a homesite<br>on the mountain?</h2>
+      <button class="btn-ghost" onclick="showPage('contact')">Request a private conversation</button>
+    </div>
+  </section>
+
+</div><!-- end signal -->
+
+<!-- ═══════════════════ FOUNDER PAGE ═══════════════════ -->
+<div class="page" id="page-founder">
+
+  <section class="founder-hero">
+    <div class="founder-hero-inner">
+      <div class="founder-portrait">
+        <div class="portrait-frame">
+          <img src="https://i.imgur.com/ZVzsAd5.jpeg" alt="Z. Cartter Patten II" style="width:100%;height:100%;object-fit:cover;filter:sepia(0.35) contrast(0.95);">
+        </div>
+
+      </div>
+      <div class="founder-intro">
+        <div class="eyebrow">The Man Behind the Land</div>
+        <h1>Z. Cartter<br>Patten II</h1>
+        <p style="color:var(--bark);">Businessman, state senator, and conservationist. In 1943, he purchased a vast tract of land on Signal Mountain with one purpose: to restore it, steward it, and leave it better than he found it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:var(--warm-white);padding:10rem 4rem;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 3fr;gap:7rem;align-items:center;">
+      <div>
+        <div class="section-label" style="margin-bottom:1.5rem;">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          The Philosophy
+        </div>
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.75rem);font-weight:400;color:var(--forest);line-height:1.2;margin-bottom:2rem;">A radical idea<br>for his time.</h2>
+        <p style="font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,2vw,1.75rem);color:var(--forest);line-height:1.6;font-weight:400;">"This image of a wealthy businessman rolling up his sleeves to plant trees and fight forest fires captured the public imagination and inspired others across Tennessee."</p>
+      </div>
+      <div>
+        <p style="color:var(--bark);">Patten believed forestry could be both productive and restorative, a radical idea in an era when few landowners even considered conservation at all.</p>
+        <p style="color:var(--bark);">Often photographed in boots and work clothes, inspecting seedlings or measuring growth from his Jeep, he brought that same hands-on conviction to his work as a state senator, lobbying for science-based wildlife management, an independent state conservation commission, and reforestation programs that outlasted his time in office.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Postcard visual break -->
+  <div style="width:100%;height:480px;overflow:hidden;position:relative;">
+    <img src="https://i.imgur.com/kL4yLzQ.jpeg" alt="View from Signal Mountain, circa 1920" style="width:100%;height:100%;object-fit:cover;object-position:center;filter:sepia(0.15) contrast(0.95);">
+    <div style="position:absolute;inset:0;background:rgba(26,26,20,0.2);"></div>
+    <div style="position:absolute;bottom:2rem;right:2.5rem;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(242,237,227,0.5);">View from Signal Mountain — circa 1920</div>
+  </div>
+
+  <section style="background:var(--warm-white);padding:10rem 4rem;">
+    <div class="timeline-inner">
+      <div class="timeline-header">
+        <div class="section-label" style="justify-content:center;">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          A Life on the Land
+        </div>
+        <h2>The long arc of stewardship</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1903</div>
+          <div class="timeline-event">Born in Chattanooga, Tennessee</div>
+          <div class="timeline-detail">Raised on Ashland Farm, a large country estate. A love of the land took hold early.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1925</div>
+          <div class="timeline-event">B.S. in Agricultural Sciences, Cornell University</div>
+          <div class="timeline-detail">Formal training in forestry and land management, followed by a tour of European estates and managed forests.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1943</div>
+          <div class="timeline-event">Purchases the Signal Mountain tract. Founds the Grandview Company.</div>
+          <div class="timeline-detail">Much of the land logged-over and depleted. Patten begins systematic reforestation — thousands of seedlings planted, firebreaks constructed, sustained-yield harvesting planned.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1946</div>
+          <div class="timeline-event">Co-founds the Tennessee Conservation League</div>
+          <div class="timeline-detail">One of 15 original incorporators. The TVA selects his Horseshoe property as a Forest Management Demonstration site that same year.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1956</div>
+          <div class="timeline-event">Timber volume on the property more than doubles</div>
+          <div class="timeline-detail">From 23 million to 53 million board feet — documented by TVA foresters as one of the finest examples of private conservation in the region.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1958–1967</div>
+          <div class="timeline-event">Elected to the Tennessee General Assembly</div>
+          <div class="timeline-detail">Co-chairman of the Senate Committee on Conservation. Authored two books on Signal Mountain and Tennessee history.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1966 & 1970</div>
+          <div class="timeline-event">National and state conservation honors</div>
+          <div class="timeline-detail">American Forestry Association National Recognition Award (1966). Tennessee Conservationist of the Year (1970).</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1982</div>
+          <div class="timeline-event">Passes at age 79.</div>
+          <div class="timeline-detail">The Patten family keeps the holdings intact, allowing the forest to continue maturing for four more decades.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Legacy</div>
+          <div class="timeline-event">The Z. Cartter Patten Award is established.</div>
+          <div class="timeline-detail">The Tennessee Conservation League's highest honor, given annually for outstanding lifetime contributions to conservation in Tennessee — named for the man who helped found it.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy — trimmed -->
+  <!-- Closing statement -->
+  <section style="background:var(--forest);padding:10rem 4rem;text-align:center;">
+    <div style="max-width:760px;margin:0 auto;">
+      <div class="section-label" style="justify-content:center;color:rgba(242,237,227,0.35);margin-bottom:3rem;">
+        <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="rgba(242,237,227,0.35)"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+        The Continuity
+      </div>
+      <p style="font-family:var(--display);font-size:clamp(1.5rem,3vw,2.25rem);color:rgba(242,237,227,0.9);line-height:1.6;font-style:italic;font-weight:400;margin:0 0 3.5rem;">Cartter Patten didn't just protect land. He planted forests for people he'd never meet. The land you're considering is that same idea — a place where the next chapter is written with the same care as the last.</p>
+      <button class="btn-ghost" onclick="showPage('contact')">Request a Private Conversation</button>
+    </div>
+  </section>
+
+</div><!-- end founder -->
+
+<!-- ═══════════════════ PROPERTIES PAGE ═══════════════════ -->
+<div class="page" id="page-properties">
+
+  <section class="properties-page-hero">
+    <div class="section-label" style="justify-content:center;color:rgba(242,237,227,0.4);">
+      <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="rgba(242,237,227,0.4)"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+      Available Lots
+    </div>
+    <h1 style="line-height:1.15;margin-bottom:2rem;">A limited offering.<br>Intentionally so.</h1>
+    <p style="font-size:1.125rem;color:rgba(242,237,227,0.8);font-weight:400;line-height:2.1;max-width:520px;margin:0 auto;">Only a handful of homesites are being released from the Patten family's holdings. Each one is distinct. None will be replicated.</p>
+  </section>
+
+  <section style="background:var(--warm-white);padding:10rem 4rem;">
+    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:5rem;">
+
+      <!-- Parcel 01 -->
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+        <div>
+          <div style="height:440px;overflow:hidden;position:relative;margin-bottom:0;">
+            <img src="https://i.imgur.com/jqtEcQB.jpeg" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+        <div style="padding-top:1rem;">
+          <div class="section-label" style="margin-bottom:1rem;font-size:0.6rem;">Lot 01</div>
+          <div style="font-family:var(--serif);font-size:3rem;color:var(--forest);font-weight:400;line-height:1.0;margin-bottom:1.25rem;">Ridgecrest</div>
+          <p style="color:var(--bark);margin-bottom:2.5rem;">A high-ridge homesite with broad westward views and a stand of mature hardwoods along its southern edge. The longest sight lines on the mountain.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);margin-bottom:2.5rem;">
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">8.4</div>
+            </div>
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">1,960 ft</div>
+            </div>
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">West</div>
+            </div>
+          </div>
+          <a href="#" onclick="showPage('detail');return false;" style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;transition:gap 0.2s;">View this parcel →</a>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <!-- Parcel 02 -->
+      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+        <div style="padding-top:1rem;">
+          <div class="section-label" style="margin-bottom:1rem;font-size:0.6rem;">Lot 02</div>
+          <div style="font-family:var(--serif);font-size:3rem;color:var(--forest);font-weight:400;line-height:1.0;margin-bottom:1.25rem;">Stonekeep</div>
+          <p style="color:var(--bark);margin-bottom:2.5rem;">Set back from the road in a natural clearing, bordered by rock outcroppings and a seasonal creek. Privacy from every direction.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);margin-bottom:2.5rem;">
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">5.8</div>
+            </div>
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">1,880 ft</div>
+            </div>
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">South</div>
+            </div>
+          </div>
+          <a href="#" onclick="showPage('detail');return false;" style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;">View this parcel →</a>
+        </div>
+        <div>
+          <div style="height:440px;overflow:hidden;position:relative;">
+            <img src="https://i.imgur.com/SPQ1waX.jpeg" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <!-- Parcel 03 -->
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+        <div>
+          <div style="height:440px;overflow:hidden;position:relative;">
+            <img src="https://i.imgur.com/vMIufiN.jpeg" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+        </div>
+        <div style="padding-top:1rem;">
+          <div class="section-label" style="margin-bottom:1rem;font-size:0.6rem;">Lot 03</div>
+          <div style="font-family:var(--serif);font-size:3rem;color:var(--forest);font-weight:400;line-height:1.0;margin-bottom:1.25rem;">Fernhollow</div>
+          <p style="color:var(--bark);margin-bottom:2.5rem;">A sheltered bowl-shaped parcel with old-growth canopy and a stream running its full length. The most intimate of the available homesites.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);margin-bottom:2.5rem;">
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">6.1</div>
+            </div>
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">1,820 ft</div>
+            </div>
+            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">East</div>
+            </div>
+          </div>
+          <a href="#" onclick="showPage('detail');return false;" style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;">View this parcel →</a>
+        </div>
+      </div>
+
+    </div>
+
+
+  </section>
+
+</div><!-- end properties -->
+
+<!-- ═══════════════════ PROPERTIES GRID PAGE ═══════════════════ -->
+<div class="page" id="page-grid">
+
+  <section style="background:var(--warm-white);padding:10rem 4rem;">
+    <div style="max-width:1100px;margin:0 auto;">
+      <div style="margin-bottom:6rem;">
+        <div class="section-label">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          All Parcels
+        </div>
+        <h1 style="font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--headline-brown);line-height:1.15;margin:1rem 0 0;">Limited release homesites.</h1>
+      </div>
+
+      <div class="lot-grid">
+        <div class="lot-card" onclick="showPage('detail')">
+          <div class="lot-card-img-wrap"><div class="lot-card-img" style="background-image:url('https://i.imgur.com/jqtEcQB.jpeg');"></div></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 01</div>
+            <div class="lot-card-name">Ridgecrest</div>
+            <div class="lot-card-stats">
+              <span>8.4 ac</span><span class="lot-dot">·</span><span>1,960′</span><span class="lot-dot">·</span><span>West</span>
+            </div>
+            <div class="lot-card-link">View parcel →</div>
+          </div>
+        </div>
+
+        <div class="lot-card" onclick="showPage('detail')">
+          <div class="lot-card-img-wrap"><div class="lot-card-img" style="background-image:url('https://i.imgur.com/SPQ1waX.jpeg');"></div></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 02</div>
+            <div class="lot-card-name">Stonekeep</div>
+            <div class="lot-card-stats">
+              <span>5.8 ac</span><span class="lot-dot">·</span><span>1,880′</span><span class="lot-dot">·</span><span>South</span>
+            </div>
+            <div class="lot-card-link">View parcel →</div>
+          </div>
+        </div>
+
+        <div class="lot-card" onclick="showPage('detail')">
+          <div class="lot-card-img-wrap"><div class="lot-card-img" style="background-image:url('https://i.imgur.com/vMIufiN.jpeg');"></div></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 03</div>
+            <div class="lot-card-name">Fernhollow</div>
+            <div class="lot-card-stats">
+              <span>6.1 ac</span><span class="lot-dot">·</span><span>1,820′</span><span class="lot-dot">·</span><span>East</span>
+            </div>
+            <div class="lot-card-link">View parcel →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 04</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 05</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 06</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 07</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 08</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 09</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 10</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 11</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 12</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 13</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 14</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 15</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 16</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 17</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+
+        <div class="lot-card lot-card-placeholder">
+          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lot-card-body">
+            <div class="lot-card-num">Lot 18</div>
+            <div class="lot-card-name">—</div>
+            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
+            <div class="lot-card-link">Inquire →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end grid -->
+
+<!-- ═══════════════════ DETAIL PAGE ═══════════════════ -->
+<div class="page" id="page-detail">
+
+  <!-- Title block -->
+  <div class="detail-header" style="padding-top:3.5rem;padding-bottom:2.5rem;max-width:none;padding-left:0;padding-right:0;">
+    <div style="max-width:1100px;margin:0 auto;padding:0 4rem;">
+      <button class="detail-back" onclick="showPage('properties')">← All parcels</button>
+      <div class="detail-title-row">
+        <h1>Ridgecrest</h1>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stat callouts -->
+  <div style="max-width:1100px;margin:0 auto;padding:0 4rem;">
+    <div class="detail-features" style="margin:3rem 0 0;grid-template-columns:1fr 1fr 1fr;">
+      <div class="detail-feature">
+        <div class="detail-feature-label">Total acreage</div>
+        <div class="detail-feature-value">8.4 acres</div>
+      </div>
+      <div class="detail-feature">
+        <div class="detail-feature-label">Elevation</div>
+        <div class="detail-feature-value">~1,960 ft</div>
+      </div>
+      <div class="detail-feature">
+        <div class="detail-feature-label">Aspect</div>
+        <div class="detail-feature-value">West-facing</div>
+      </div>
+      <div class="detail-feature">
+        <div class="detail-feature-label">Building envelope</div>
+        <div class="detail-feature-value">~1.2 acres</div>
+      </div>
+      <div class="detail-feature">
+        <div class="detail-feature-label">Road frontage</div>
+        <div class="detail-feature-value">340 linear ft</div>
+      </div>
+      <div class="detail-feature">
+        <div class="detail-feature-label">Chattanooga</div>
+        <div class="detail-feature-value">12 miles</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image gallery -->
+  <div class="detail-gallery" style="margin-top:3rem;">
+    <div class="detail-primary-img">
+      <div class="detail-primary-img-inner">
+        <div class="detail-primary-placeholder">Primary parcel photography</div>
+      </div>
+    </div>
+    <div class="detail-thumbs">
+      <div class="detail-thumb active"><div class="detail-thumb-inner detail-thumb-1"></div></div>
+      <div class="detail-thumb"><div class="detail-thumb-inner detail-thumb-2"></div></div>
+      <div class="detail-thumb"><div class="detail-thumb-inner detail-thumb-3"></div></div>
+      <div class="detail-thumb"><div class="detail-thumb-inner detail-thumb-4"></div></div>
+      <div class="detail-thumb"><div class="detail-thumb-inner detail-thumb-5"></div></div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div style="background:var(--warm-white);">
+    <div class="detail-body">
+      <div class="detail-main">
+        <div class="section-label" style="margin-bottom:2rem;">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          The Parcel
+        </div>
+        <h2>A ridge with the longest view.</h2>
+        <p>Ridgecrest sits at the highest point of the available homesites, with a broad westward exposure that opens onto Signal Mountain's most dramatic overlook. On clear days, the Tennessee River bends are visible more than twenty miles out.</p>
+        <p>The southern edge of the parcel is defined by a band of mature hardwoods — oak, hickory, and tulip poplar — that the Patten family left untouched across eight decades. These trees are not incidental. They are the reason the lot exists in its current form: the roads were drawn around them, not through them.</p>
+        <p>A gentle slope from east to west creates natural drainage and an ideal building orientation. Utilities arrive underground from the eastern boundary and are not visible from any part of the building envelope.</p>
+
+        <h2 style="margin-top:4rem;">The covenants.</h2>
+        <p>All Grandview parcels carry conservation covenants that preserve the character of the land and community: minimum 5-acre lots, architectural standards requiring natural materials, clearing limits that protect canopy cover, and no short-term rentals.</p>
+        <p>These are not restrictions — they are the reason this land still looks the way it does. The covenants were written in the spirit of Cartter Patten's original stewardship philosophy, and they travel with the deed permanently.</p>
+      </div>
+
+      <div class="detail-sidebar">
+        <div class="inquiry-card">
+          <h3>Start a Conversation</h3>
+          <p>Pricing and site plans are shared privately. This is a personal process, not a transaction.</p>
+          <div class="form-field"><input type="text" placeholder="Your name"></div>
+          <div class="form-field"><input type="email" placeholder="Email address"></div>
+          <div class="form-field"><input type="tel" placeholder="Phone (optional)"></div>
+          <div class="form-field"><textarea placeholder="Tell us a little about what you're looking for..."></textarea></div>
+          <button class="btn-submit">Send Inquiry</button>
+          <div class="detail-disclaimer">All inquiries are handled personally and in confidence.</div>
+        </div>
+
+        <div style="padding:2.5rem 0;border-top:1px solid rgba(92,74,42,0.1);margin-top:2rem;">
+          <div class="detail-feature-label" style="margin-bottom:0.75rem;">Listed with</div>
+          <div style="font-family:var(--serif);font-size:1.1rem;color:var(--headline-brown);">TBD Realty</div>
+          <div style="font-size:0.82rem;color:var(--stone);margin-top:0.35rem;font-weight:300;">423.555.0187</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Also available -->
+    <div style="background:var(--cream);padding:10rem 4rem;">
+      <div style="max-width:1100px;margin:0 auto;">
+        <div class="section-label" style="margin-bottom:3rem;">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          Also Available
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;">
+          <div style="background:var(--warm-white);cursor:pointer;transition:opacity 0.2s;" onclick="showPage('properties')" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+            <div style="height:220px;background:linear-gradient(135deg,#3a5228 0%,#1e3820 100%);overflow:hidden;position:relative;">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;">Parcel photography</div>
+            </div>
+            <div style="padding:2rem 2rem 2.5rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.75rem;">Lot 02</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);margin-bottom:0.5rem;line-height:1.1;">Stonekeep</div>
+              <div style="font-size:1rem;color:var(--stone);margin-bottom:1.75rem;font-weight:400;">5.8 acres · South-facing</div>
+              <div style="font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);">View parcel →</div>
+            </div>
+          </div>
+          <div style="background:var(--warm-white);cursor:pointer;transition:opacity 0.2s;" onclick="showPage('properties')" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+            <div style="height:220px;background:linear-gradient(135deg,#1e3a18 0%,#2e4a22 100%);overflow:hidden;position:relative;">
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.2);font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;">Parcel photography</div>
+            </div>
+            <div style="padding:2rem 2rem 2.5rem;">
+              <div style="font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.75rem;">Lot 03</div>
+              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);margin-bottom:0.5rem;line-height:1.1;">Fernhollow</div>
+              <div style="font-size:1rem;color:var(--stone);margin-bottom:1.75rem;font-weight:400;">6.1 acres · East-facing</div>
+              <div style="font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);">View parcel →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end detail -->
+
+<!-- ═══════════════════ CONTACT PAGE ═══════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-page">
+    <div class="contact-inner">
+      <div class="contact-top">
+        <div class="section-label">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          Get in touch
+        </div>
+        <h1>Start Your Own Legacy.</h1>
+        <div class="contact-divider"></div>
+        <p>Tell us a little about yourself and what draws you to this land. We'll be in touch directly — no automated systems, no sales process. Just a conversation.</p>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="contact-field">
+            <input type="text" placeholder="First name">
+          </div>
+          <div class="contact-field">
+            <input type="text" placeholder="Last name">
+          </div>
+        </div>
+        <div class="contact-field">
+          <input type="email" placeholder="Email address">
+        </div>
+        <div class="contact-field">
+          <input type="tel" placeholder="Phone (optional)">
+        </div>
+        <div class="contact-field">
+          <select>
+            <option value="">Which parcel are you interested in?</option>
+            <option value="ridgecrest">Ridgecrest — Lot 01, 8.4 acres</option>
+            <option value="stonekeep">Stonekeep — Lot 02, 5.8 acres</option>
+            <option value="fernhollow">Fernhollow — Lot 03, 6.1 acres</option>
+          </select>
+        </div>
+        <div class="contact-field">
+          <textarea placeholder="What draws you to this land? There's no wrong answer."></textarea>
+        </div>
+        <button class="btn-submit-dark">Send Message</button>
+        <div style="font-size:0.72rem;color:var(--stone);margin-top:1rem;font-style:italic;line-height:1.6;">All inquiries are handled personally and in confidence by the Patten family and TBD Realty.</div>
+      </div>
+
+      <div class="contact-aside">
+        <div class="contact-aside-item">
+          <div class="contact-aside-label">Direct line</div>
+          <div class="contact-aside-value">423.555.0187</div>
+          <div class="contact-aside-sub">TBD Realty, Signal Mountain</div>
+        </div>
+        <div class="contact-aside-item">
+          <div class="contact-aside-label">Email</div>
+          <div class="contact-aside-value" style="font-size:0.85rem;">info@grandviewonsignal.com</div>
+          <div class="contact-aside-sub">Responses within one business day</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- end contact -->
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-wordmark"><strong>Grandview</strong>Signal Mountain</div>
+      </div>
+      <div class="footer-contact-info">
+        Signal Mountain, TN<br>
+        423.555.0187<br>
+        info@grandviewonsignal.com
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>The Property</h4>
+      <a onclick="showPage('home')">The Land & The Legacy</a>
+      <a onclick="showPage('properties')">Available Lots</a>
+      <a onclick="showPage('detail')">Ridgecrest — Lot 01</a>
+      <a onclick="showPage('detail')">Stonekeep — Lot 02</a>
+      <a onclick="showPage('detail')">Fernhollow — Lot 03</a>
+    </div>
+    <div class="footer-col">
+      <h4>About</h4>
+      <a onclick="showPage('founder')">The Legacy of Z. Cartter Patten II</a>
+      <a onclick="showPage('signal')">Life on Signal Mountain</a>
+      <a onclick="showPage('contact')">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">
+      © 2026 Grandview. All rights reserved.<br>
+      All information is deemed reliable but not guaranteed and is subject to change without notice. Renderings, maps, and plans are conceptual and may not reflect final construction. Listed with TBD Realty.
+    </div>
+  </div>
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav ul a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const navMap = { home: 'nav-home', founder: 'nav-founder', properties: 'nav-properties', detail: 'nav-properties', grid: 'nav-grid', contact: 'nav-contact' };
+  if (navMap[id]) document.getElementById(navMap[id]).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return false;
+}
+document.querySelectorAll('nav ul a').forEach(a => {
+  a.addEventListener('click', function(e) { e.preventDefault(); });
+});
+</script>
+</body>
+</html>
