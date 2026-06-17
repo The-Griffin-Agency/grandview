@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -220,22 +221,21 @@
   .btn-ghost:hover { background: rgba(242,237,227,0.1); border-color: var(--cream); }
 
   /* ── FOUNDER PAGE ── */
-  .founder-hero { background: var(--cream); padding: 10rem 4rem; position: relative; overflow: hidden; }
+  .founder-hero { background: linear-gradient(rgba(242,237,227,0.45), rgba(242,237,227,0.45)), url('https://i.imgur.com/gsu6PU0.png') center/cover no-repeat; padding: 10rem 4rem; position: relative; overflow: hidden; }
   .founder-hero .topo-bg { opacity: 0.1; }
-  .founder-hero-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: center; position: relative; }
+  .founder-hero-inner { max-width: 1150px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; position: relative; }
   .founder-portrait { position: relative; }
   .portrait-frame {
-    width: 100%; aspect-ratio: 3/4; max-width: 320px;
-    background: #c8bc95; overflow: hidden; position: relative;
-    filter: sepia(0.4) contrast(0.9);
+    width: 100%; max-width: 640px;
+    overflow: hidden; position: relative;
   }
-  .portrait-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait-frame img { width: 100%; height: auto; display: block; }
   .portrait-placeholder { width: 100%; aspect-ratio: 3/4; max-width: 320px; background: linear-gradient(160deg, #b8a878 0%, #8a7850 100%); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; filter: sepia(0.3); }
   .portrait-caption { margin-top: 1rem; font-size: 0.7rem; color: var(--bark-light); font-family: var(--serif); font-style: italic; }
   .founder-intro { }
   .founder-intro p, .founder-philosophy p { color: var(--bark); }
   .founder-intro .eyebrow { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--bark-light); margin-bottom: 0.5rem; font-weight: 500; }
-  .founder-intro h1 { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; color: var(--forest); line-height: 1.05; margin-bottom: 0.5rem; }
+  .founder-intro h1 { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 400; color: var(--headline-brown); line-height: 1.05; margin-bottom: 0.5rem; }
   .founder-intro .dates { font-family: var(--display); font-size: 1.1rem; color: var(--bark-light); margin-bottom: 2rem; font-style: italic; }
   .pullquote { border-left: 2px solid var(--bark-light); padding-left: 1.75rem; margin: 2rem 0; }
   .pullquote blockquote { font-family: var(--display); font-size: 1.35rem; color: var(--forest); line-height: 1.5; font-style: italic; font-weight: 300; }
@@ -429,6 +429,19 @@
   .lot-card-desc { font-size: 0.95rem; color: var(--bark); line-height: 1.8; margin-bottom: 1.5rem; }
   .lot-card-link { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--headline-brown); font-weight: 500; }
   .lot-card-placeholder { opacity: 0.6; }
+
+  /* List / Grid toggle */
+  .lots-toggle-btn { background: none; border: none; cursor: pointer; font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--bark-light); padding: 0 0 0.3rem; border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s; }
+  .lots-toggle-active { color: var(--headline-brown); border-bottom-color: var(--headline-brown); }
+
+  /* Grid view for Available Lots */
+  .lots-grid-view { display: none; grid-template-columns: 1fr 1fr 1fr; column-gap: 2.75rem; }
+  .lots-grid-card { cursor: pointer; padding-bottom: 3rem; margin-bottom: 3rem; border-bottom: 1px solid rgba(92,74,42,0.15); }
+  .lots-grid-img-wrap { height: 200px; overflow: hidden; }
+  .lots-grid-img { width: 100%; height: 100%; background-size: cover; background-position: center; transition: transform 0.5s; }
+  .lots-grid-card:hover .lots-grid-img { transform: scale(1.03); }
+  .lots-grid-img-placeholder { height: 200px; border: 1px solid rgba(92,74,42,0.2); display: flex; align-items: center; justify-content: center; }
+  .lots-grid-body { padding-top: 1.5rem; }
 </style>
 </head>
 <body>
@@ -444,7 +457,6 @@
     <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">The Land</a></li>
     <li><a href="#" onclick="showPage('founder')" id="nav-founder">The Legacy</a></li>
     <li><a href="#" onclick="showPage('properties')" id="nav-properties">Available Lots</a></li>
-    <li><a href="#" onclick="showPage('grid')" id="nav-grid">All Parcels</a></li>
     <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
   </ul>
 </nav>
@@ -567,7 +579,7 @@
       </div>
 
       <div style="text-align:center;margin-top:1rem;">
-        <a href="#" onclick="showPage('grid');return false;" style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;border-bottom:1px solid rgba(64,45,25,0.3);padding-bottom:2px;">View all available parcels →</a>
+        <a href="#" onclick="showPage('properties');return false;" style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;border-bottom:1px solid rgba(64,45,25,0.3);padding-bottom:2px;">View all available parcels →</a>
       </div>
 
     </div>
@@ -741,27 +753,26 @@
     <div class="founder-hero-inner">
       <div class="founder-portrait">
         <div class="portrait-frame">
-          <img src="https://i.imgur.com/ZVzsAd5.jpeg" alt="Z. Cartter Patten II" style="width:100%;height:100%;object-fit:cover;filter:sepia(0.35) contrast(0.95);">
+          <img src="https://i.postimg.cc/xCy67Hwd/ZCP-vintage.png" alt="Z. Cartter Patten II" style="width:100%;height:auto;display:block;filter:sepia(0.35) contrast(0.95);">
         </div>
 
       </div>
       <div class="founder-intro">
         <div class="eyebrow">The Man Behind the Land</div>
-        <h1>Z. Cartter<br>Patten II</h1>
+        <h1>Z. Cartter Patten II</h1>
         <p style="color:var(--bark);">Businessman, state senator, and conservationist. In 1943, he purchased a vast tract of land on Signal Mountain with one purpose: to restore it, steward it, and leave it better than he found it.</p>
       </div>
     </div>
   </section>
 
   <section style="background:var(--warm-white);padding:10rem 4rem;">
-    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 3fr;gap:7rem;align-items:center;">
+    <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 3fr;gap:7rem;align-items:start;">
       <div>
         <div class="section-label" style="margin-bottom:1.5rem;">
           <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
           The Philosophy
         </div>
-        <h2 style="font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.75rem);font-weight:400;color:var(--forest);line-height:1.2;margin-bottom:2rem;">A radical idea<br>for his time.</h2>
-        <p style="font-family:var(--display);font-style:italic;font-size:clamp(1.25rem,2vw,1.75rem);color:var(--forest);line-height:1.6;font-weight:400;">"This image of a wealthy businessman rolling up his sleeves to plant trees and fight forest fires captured the public imagination and inspired others across Tennessee."</p>
+        <h2 style="font-family:var(--serif);font-size:clamp(2rem,3.5vw,2.75rem);font-weight:400;color:var(--headline-brown);line-height:1.2;margin-bottom:0;">A radical idea<br>for his time.</h2>
       </div>
       <div>
         <p style="color:var(--bark);">Patten believed forestry could be both productive and restorative, a radical idea in an era when few landowners even considered conservation at all.</p>
@@ -771,9 +782,12 @@
   </section>
 
   <!-- Postcard visual break -->
-  <div style="width:100%;height:480px;overflow:hidden;position:relative;">
-    <img src="https://i.imgur.com/kL4yLzQ.jpeg" alt="View from Signal Mountain, circa 1920" style="width:100%;height:100%;object-fit:cover;object-position:center;filter:sepia(0.15) contrast(0.95);">
-    <div style="position:absolute;inset:0;background:rgba(26,26,20,0.2);"></div>
+  <div style="width:100%;height:640px;overflow:hidden;position:relative;">
+    <div style="position:absolute;inset:0;background:url('https://i.imgur.com/kL4yLzQ.jpeg') center/cover no-repeat fixed;filter:sepia(0.15) contrast(0.95);"></div>
+    <div style="position:absolute;inset:0;background:rgba(20,16,10,0.4);"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4rem;">
+      <p style="font-family:var(--serif);font-style:italic;font-weight:350;font-size:clamp(1.5rem,3vw,2.25rem);color:var(--cream);line-height:1.6;max-width:920px;text-align:center;margin:0;">This image of a wealthy businessman rolling up his sleeves to plant trees and fight forest fires captured the public imagination and inspired others across Tennessee.</p>
+    </div>
     <div style="position:absolute;bottom:2rem;right:2.5rem;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(242,237,227,0.5);">View from Signal Mountain — circa 1920</div>
   </div>
 
@@ -854,320 +868,702 @@
 <!-- ═══════════════════ PROPERTIES PAGE ═══════════════════ -->
 <div class="page" id="page-properties">
 
-  <section class="properties-page-hero">
-    <div class="section-label" style="justify-content:center;color:rgba(242,237,227,0.4);">
-      <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="rgba(242,237,227,0.4)"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
-      Available Lots
+  <section style="background:var(--warm-white);padding:7rem 4rem 0;">
+    <div style="max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.5rem;">
+      <div>
+        <div class="section-label">
+          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
+          Available Lots
+        </div>
+        <h1 style="font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--headline-brown);line-height:1.1;margin:0.75rem 0 0;">A limited offering. Intentionally so.</h1>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.85rem;padding-bottom:0.6rem;">
+        <button onclick="setLotsView('list')" id="toggle-list" class="lots-toggle-btn lots-toggle-active">List</button>
+        <div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div>
+        <button onclick="setLotsView('grid')" id="toggle-grid" class="lots-toggle-btn">Grid</button>
+      </div>
     </div>
-    <h1 style="line-height:1.15;margin-bottom:2rem;">A limited offering.<br>Intentionally so.</h1>
-    <p style="font-size:1.125rem;color:rgba(242,237,227,0.8);font-weight:400;line-height:2.1;max-width:520px;margin:0 auto;">Only a handful of homesites are being released from the Patten family's holdings. Each one is distinct. None will be replicated.</p>
   </section>
 
-  <section style="background:var(--warm-white);padding:10rem 4rem;">
-    <div style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:5rem;">
+  <section style="background:var(--warm-white);padding:4rem 4rem 10rem;">
+    <div id="lots-list" style="max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:2.5rem;">
 
-      <!-- Parcel 01 -->
-      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
         <div>
-          <div style="height:440px;overflow:hidden;position:relative;margin-bottom:0;">
+          <div style="height:200px;overflow:hidden;position:relative;">
             <img src="https://i.imgur.com/jqtEcQB.jpeg" style="width:100%;height:100%;object-fit:cover;">
           </div>
         </div>
-        <div style="padding-top:1rem;">
-          <div class="section-label" style="margin-bottom:1rem;font-size:0.6rem;">Lot 01</div>
-          <div style="font-family:var(--serif);font-size:3rem;color:var(--forest);font-weight:400;line-height:1.0;margin-bottom:1.25rem;">Ridgecrest</div>
-          <p style="color:var(--bark);margin-bottom:2.5rem;">A high-ridge homesite with broad westward views and a stand of mature hardwoods along its southern edge. The longest sight lines on the mountain.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);margin-bottom:2.5rem;">
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Acreage</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">8.4</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 01</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('detail');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">View this parcel →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">Ridgecrest</div>
+          <p style="color:var(--bark);font-size:1rem;line-height:1.7;margin-bottom:1.25rem;">A high-ridge homesite with broad westward views and a stand of mature hardwoods along its southern edge. The longest sight lines on the mountain.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">8.4</div>
             </div>
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Elevation</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">1,960 ft</div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">1,960 ft</div>
             </div>
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Aspect</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">West</div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">West</div>
             </div>
           </div>
-          <a href="#" onclick="showPage('detail');return false;" style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;transition:gap 0.2s;">View this parcel →</a>
         </div>
       </div>
 
       <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
 
-      <!-- Parcel 02 -->
-      <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
-        <div style="padding-top:1rem;">
-          <div class="section-label" style="margin-bottom:1rem;font-size:0.6rem;">Lot 02</div>
-          <div style="font-family:var(--serif);font-size:3rem;color:var(--forest);font-weight:400;line-height:1.0;margin-bottom:1.25rem;">Stonekeep</div>
-          <p style="color:var(--bark);margin-bottom:2.5rem;">Set back from the road in a natural clearing, bordered by rock outcroppings and a seasonal creek. Privacy from every direction.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);margin-bottom:2.5rem;">
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Acreage</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">5.8</div>
-            </div>
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Elevation</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">1,880 ft</div>
-            </div>
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Aspect</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">South</div>
-            </div>
-          </div>
-          <a href="#" onclick="showPage('detail');return false;" style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;">View this parcel →</a>
-        </div>
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
         <div>
-          <div style="height:440px;overflow:hidden;position:relative;">
+          <div style="height:200px;overflow:hidden;position:relative;">
             <img src="https://i.imgur.com/SPQ1waX.jpeg" style="width:100%;height:100%;object-fit:cover;">
           </div>
         </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 02</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('detail');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">View this parcel →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">Stonekeep</div>
+          <p style="color:var(--bark);font-size:1rem;line-height:1.7;margin-bottom:1.25rem;">Set back from the road in a natural clearing, bordered by rock outcroppings and a seasonal creek. Privacy from every direction.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">5.8</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">1,880 ft</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">South</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
 
-      <!-- Parcel 03 -->
-      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;cursor:pointer;" onclick="showPage('detail')">
         <div>
-          <div style="height:440px;overflow:hidden;position:relative;">
+          <div style="height:200px;overflow:hidden;position:relative;">
             <img src="https://i.imgur.com/vMIufiN.jpeg" style="width:100%;height:100%;object-fit:cover;">
           </div>
         </div>
-        <div style="padding-top:1rem;">
-          <div class="section-label" style="margin-bottom:1rem;font-size:0.6rem;">Lot 03</div>
-          <div style="font-family:var(--serif);font-size:3rem;color:var(--forest);font-weight:400;line-height:1.0;margin-bottom:1.25rem;">Fernhollow</div>
-          <p style="color:var(--bark);margin-bottom:2.5rem;">A sheltered bowl-shaped parcel with old-growth canopy and a stream running its full length. The most intimate of the available homesites.</p>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);margin-bottom:2.5rem;">
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Acreage</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">6.1</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 03</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('detail');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">View this parcel →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">Fernhollow</div>
+          <p style="color:var(--bark);font-size:1rem;line-height:1.7;margin-bottom:1.25rem;">A sheltered bowl-shaped parcel with old-growth canopy and a stream running its full length. The most intimate of the available homesites.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">6.1</div>
             </div>
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Elevation</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">1,820 ft</div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">1,820 ft</div>
             </div>
-            <div style="background:var(--warm-white);padding:1.25rem 1rem;">
-              <div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.5rem;">Aspect</div>
-              <div style="font-family:var(--serif);font-size:1.75rem;color:var(--forest);">East</div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">East</div>
             </div>
           </div>
-          <a href="#" onclick="showPage('detail');return false;" style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:0.6rem;">View this parcel →</a>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 04</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 05</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 06</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 07</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 08</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 09</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 10</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 11</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 12</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 13</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 14</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 15</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 16</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 17</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:1px;background:rgba(92,74,42,0.1);"></div>
+
+      <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:3.5rem;align-items:center;opacity:0.6;">
+        <div>
+          <div style="height:200px;border:1px solid rgba(92,74,42,0.2);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.85rem;"><div style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 18</div><div style="width:1px;height:0.8rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+          <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;line-height:1.1;margin-bottom:0.75rem;">—</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:rgba(92,74,42,0.1);">
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Acreage</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Elevation</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+            <div style="background:var(--warm-white);padding:0.85rem 0.9rem;">
+              <div style="font-size:0.56rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);margin-bottom:0.35rem;">Aspect</div>
+              <div style="font-family:var(--serif);font-size:1.15rem;color:var(--headline-brown);">TBD</div>
+            </div>
+          </div>
         </div>
       </div>
 
     </div>
 
+    <div id="lots-grid" class="lots-grid-view" style="max-width:1100px;margin:0 auto;">
+        <div class="lots-grid-card" onclick="showPage('detail')">
+          <div class="lots-grid-img-wrap"><div class="lots-grid-img" style="background-image:url('https://i.imgur.com/jqtEcQB.jpeg');"></div></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 01</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('detail');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">View parcel →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">Ridgecrest</div>
+            <div style="font-size:0.85rem;color:var(--stone);">8.4 ac &nbsp;·&nbsp; 1,960 ft &nbsp;·&nbsp; West</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card" onclick="showPage('detail')">
+          <div class="lots-grid-img-wrap"><div class="lots-grid-img" style="background-image:url('https://i.imgur.com/SPQ1waX.jpeg');"></div></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 02</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('detail');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">View parcel →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">Stonekeep</div>
+            <div style="font-size:0.85rem;color:var(--stone);">5.8 ac &nbsp;·&nbsp; 1,880 ft &nbsp;·&nbsp; South</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card" onclick="showPage('detail')">
+          <div class="lots-grid-img-wrap"><div class="lots-grid-img" style="background-image:url('https://i.imgur.com/vMIufiN.jpeg');"></div></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 03</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('detail');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">View parcel →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">Fernhollow</div>
+            <div style="font-size:0.85rem;color:var(--stone);">6.1 ac &nbsp;·&nbsp; 1,820 ft &nbsp;·&nbsp; East</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 04</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 05</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 06</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 07</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 08</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 09</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 10</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 11</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 12</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 13</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 14</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 15</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 16</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 17</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+
+        <div class="lots-grid-card lot-card-placeholder">
+          <div class="lots-grid-img-placeholder"><span style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
+          <div class="lots-grid-body">
+            <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.75rem;"><div style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Lot 18</div><div style="width:1px;height:0.75rem;background:rgba(92,74,42,0.3);"></div><a href="#" onclick="showPage('contact');return false;" style="font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--headline-brown);text-decoration:none;">Inquire →</a></div>
+            <div style="font-family:var(--serif);font-size:1.85rem;color:var(--headline-brown);font-weight:400;margin-bottom:0.5rem;line-height:1.1;">—</div>
+            <div style="font-size:0.85rem;color:var(--stone);">TBD ac &nbsp;·&nbsp; TBD ft &nbsp;·&nbsp; TBD</div>
+          </div>
+        </div>
+    </div>
 
   </section>
 
 </div><!-- end properties -->
 
-<!-- ═══════════════════ PROPERTIES GRID PAGE ═══════════════════ -->
-<div class="page" id="page-grid">
 
-  <section style="background:var(--warm-white);padding:10rem 4rem;">
-    <div style="max-width:1100px;margin:0 auto;">
-      <div style="margin-bottom:6rem;">
-        <div class="section-label">
-          <svg width="22" height="14" viewBox="0 0 22 14" fill="none"><g fill="#8C7A52"><polygon points="4,0 2,5 6,5"/><polygon points="4,2 1,7 7,7"/><rect x="3" y="7" width="2" height="3"/><polygon points="11,0 9,5 13,5"/><polygon points="11,2 8,7 14,7"/><rect x="10" y="7" width="2" height="3"/><polygon points="18,0 16,5 20,5"/><polygon points="18,2 15,7 21,7"/><rect x="17" y="7" width="2" height="3"/></g></svg>
-          All Parcels
-        </div>
-        <h1 style="font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--headline-brown);line-height:1.15;margin:1rem 0 0;">Limited release homesites.</h1>
-      </div>
-
-      <div class="lot-grid">
-        <div class="lot-card" onclick="showPage('detail')">
-          <div class="lot-card-img-wrap"><div class="lot-card-img" style="background-image:url('https://i.imgur.com/jqtEcQB.jpeg');"></div></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 01</div>
-            <div class="lot-card-name">Ridgecrest</div>
-            <div class="lot-card-stats">
-              <span>8.4 ac</span><span class="lot-dot">·</span><span>1,960′</span><span class="lot-dot">·</span><span>West</span>
-            </div>
-            <div class="lot-card-link">View parcel →</div>
-          </div>
-        </div>
-
-        <div class="lot-card" onclick="showPage('detail')">
-          <div class="lot-card-img-wrap"><div class="lot-card-img" style="background-image:url('https://i.imgur.com/SPQ1waX.jpeg');"></div></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 02</div>
-            <div class="lot-card-name">Stonekeep</div>
-            <div class="lot-card-stats">
-              <span>5.8 ac</span><span class="lot-dot">·</span><span>1,880′</span><span class="lot-dot">·</span><span>South</span>
-            </div>
-            <div class="lot-card-link">View parcel →</div>
-          </div>
-        </div>
-
-        <div class="lot-card" onclick="showPage('detail')">
-          <div class="lot-card-img-wrap"><div class="lot-card-img" style="background-image:url('https://i.imgur.com/vMIufiN.jpeg');"></div></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 03</div>
-            <div class="lot-card-name">Fernhollow</div>
-            <div class="lot-card-stats">
-              <span>6.1 ac</span><span class="lot-dot">·</span><span>1,820′</span><span class="lot-dot">·</span><span>East</span>
-            </div>
-            <div class="lot-card-link">View parcel →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 04</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 05</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 06</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 07</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 08</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 09</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 10</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 11</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 12</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 13</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 14</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 15</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 16</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 17</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-
-        <div class="lot-card lot-card-placeholder">
-          <div class="lot-img-placeholder"><span style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--bark-light);">Photography pending</span></div>
-          <div class="lot-card-body">
-            <div class="lot-card-num">Lot 18</div>
-            <div class="lot-card-name">—</div>
-            <div class="lot-card-stats"><span>TBD ac</span><span class="lot-dot">·</span><span>TBD′</span><span class="lot-dot">·</span><span>TBD</span></div>
-            <div class="lot-card-link">Inquire →</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</div><!-- end grid -->
 
 <!-- ═══════════════════ DETAIL PAGE ═══════════════════ -->
 <div class="page" id="page-detail">
@@ -1400,11 +1796,18 @@
 </footer>
 
 <script>
+function setLotsView(view) {
+  document.getElementById('lots-list').style.display = view === 'list' ? 'flex' : 'none';
+  document.getElementById('lots-grid').style.display = view === 'grid' ? 'grid' : 'none';
+  document.getElementById('toggle-list').classList.toggle('lots-toggle-active', view === 'list');
+  document.getElementById('toggle-grid').classList.toggle('lots-toggle-active', view === 'grid');
+}
+
 function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav ul a').forEach(a => a.classList.remove('active'));
   document.getElementById('page-' + id).classList.add('active');
-  const navMap = { home: 'nav-home', founder: 'nav-founder', properties: 'nav-properties', detail: 'nav-properties', grid: 'nav-grid', contact: 'nav-contact' };
+  const navMap = { home: 'nav-home', founder: 'nav-founder', properties: 'nav-properties', detail: 'nav-properties', contact: 'nav-contact' };
   if (navMap[id]) document.getElementById(navMap[id]).classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   return false;
